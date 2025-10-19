@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard de Accidentes Viales 2024</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Accidentes Viales 2024 – INEGI (demo)</h1>
+    <p class="subtitle">Explora incidentes, tipos y víctimas por entidad, mes, hora y día.</p>
+  </header>
+
+  <section class="controls">
+    <div>
+      <label for="selEntidad">Entidad:</label>
+      <select id="selEntidad" aria-label="Selecciona entidad">
+        <option value="__ALL__">Todas</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="selMes">Mes:</label>
+      <select id="selMes" aria-label="Selecciona mes">
+        <option value="__ALL__">Todos</option>
+      </select>
+    </div>
+
+    <div>
+      <label><input type="checkbox" id="chkSoloUrbana" /> Solo “Accidente en intersección / en esta zona”</label>
+    </div>
+
+    <div>
+      <label for="txtBuscaTipo">Buscar tipo (TIPACCID):</label>
+      <input id="txtBuscaTipo" placeholder="p. ej. colisión, peatón..." />
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span id="kpiHechos">0</span><label>Hechos</label></div>
+    <div class="kpi"><span id="kpiFallecidos">0</span><label>Fallecidos</label></div>
+    <div class="kpi"><span id="kpiHeridos">0</span><label>Heridos</label></div>
+  </section>
+
+  <main class="grid">
+    <article class="card">
+      <h2>Hechos por Entidad</h2>
+      <div id="chartEntidad" class="chart"></div>
+    </article>
+
+    <article class="card">
+      <h2>Hechos por Mes</h2>
+      <div id="chartMes" class="chart"></div>
+    </article>
+
+    <article class="card">
+      <h2>Top Tipos de Accidente</h2>
+      <div id="chartTipo" class="chart"></div>
+    </article>
+
+    <article class="card">
+      <h2>Heatmap: Hora × Día</h2>
+      <div id="chartHeat" class="chart"></div>
+    </article>
+  </main>
+
+  <footer>
+    <small>Datos: INEGI (muestra limpia). Este dashboard es de práctica académica (Tema 5.5).</small>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
